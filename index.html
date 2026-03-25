@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARDO AJANS | Yayıncı Başvuru Formu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e8001c;
+    --red-glow: #ff0025;
+    --dark: #080a0e;
+    --dark2: #0d1117;
+    --dark3: #111620;
+    --card: #131923;
+    --border: #1e2a38;
+    --border-active: #e8001c;
+    --text: #e8edf5;
+    --muted: #6b7a8d;
+    --accent: #ff4d63;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232,0,28,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 90% 80%, rgba(232,0,28,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grid lines */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .kardo-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 14vw, 96px);
+    letter-spacing: 8px;
+    line-height: 1;
+    color: #fff;
+    text-shadow:
+      0 0 60px rgba(232,0,28,0.5),
+      0 0 20px rgba(232,0,28,0.3);
+    margin-bottom: 10px;
+  }
+
+  .kardo-logo span {
+    color: var(--red);
+    margin-left: 6px;
+  }
+
+  .logo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(232,0,28,0.12);
+    border: 1px solid rgba(232,0,28,0.3);
+    color: var(--red);
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .logo-tag::before {
+    content: '▶';
+    font-size: 9px;
+    animation: blink 1.4s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 10vw, 76px);
+    letter-spacing: 4px;
+    line-height: 0.9;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(232,0,28,0.4);
+  }
+
+  h1 span {
+    color: var(--red);
+    display: block;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Slot counter */
+  .slot-banner {
+    background: linear-gradient(135deg, rgba(232,0,28,0.15) 0%, rgba(232,0,28,0.05) 100%);
+    border: 1px solid rgba(232,0,28,0.4);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+
+  .slot-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .slot-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--red);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{box-shadow:0 0 6px var(--red);transform:scale(1)}
+    50%{box-shadow:0 0 18px var(--red-glow);transform:scale(1.25)}
+  }
+
+  .slot-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+    flex: 1;
+  }
+
+  .slot-text strong {
+    color: var(--red);
+    font-family: 'Orbitron', monospace;
+    font-size: 16px;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    width: 100%;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'Orbitron', monospace;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--accent));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 8px rgba(232,0,28,0.6);
+  }
+
+  /* Form card */
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 36px 32px;
+    animation: fadeUp 0.9s ease 0.2s both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+  }
+
+  /* Field group */
+  .field-group {
+    margin-bottom: 22px;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 9px;
+  }
+
+  label .num {
+    background: rgba(232,0,28,0.2);
+    color: var(--red);
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    appearance: none;
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--red);
+    background: var(--dark3);
+    box-shadow: 0 0 0 3px rgba(232,0,28,0.1);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #3a4655;
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7a8d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 44px;
+  }
+
+  select option {
+    background: var(--dark2);
+  }
+
+  /* Radio group */
+  .radio-group {
+    display: flex;
+    gap: 12px;
+  }
+
+  .radio-option {
+    flex: 1;
+    position: relative;
+  }
+
+  .radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .radio-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    transition: all 0.2s;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .radio-option label::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .radio-option input[type="radio"]:checked + label {
+    background: rgba(232,0,28,0.1);
+    border-color: var(--red);
+    color: var(--text);
+  }
+
+  .radio-option input[type="radio"]:checked + label::before {
+    background: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 0 8px var(--red);
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 30px 0;
+  }
+
+  /* Submit button */
+  .btn-submit {
+    width: 100%;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 16px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  }
+
+  .btn-submit:hover {
+    background: var(--red-glow);
+    box-shadow: 0 0 30px rgba(232,0,28,0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .btn-submit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.12) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+
+  .btn-submit:hover::after {
+    transform: translateX(100%);
+  }
+
+  /* WhatsApp info box */
+  .wa-box {
+    margin-top: 20px;
+    background: rgba(37,211,102,0.07);
+    border: 1px solid rgba(37,211,102,0.2);
+    border-radius: 4px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: #a8c4b0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .wa-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .wa-num {
+    color: #4ade80;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Success overlay */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8,10,14,0.96);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .success-overlay.show { display: flex; }
+
+  .success-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    animation: bounceIn 0.6s ease;
+  }
+
+  .success-overlay h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 4px;
+    color: #4ade80;
+    margin-bottom: 12px;
+  }
+
+  .success-overlay p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .btn-pdf {
+    width: 100%;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 14px 28px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-pdf:hover {
+    border-color: var(--red);
+    background: rgba(232,0,28,0.08);
+  }
+
+  .btn-send {
+    border-color: rgba(232,0,28,0.4) !important;
+    color: var(--red) !important;
+  }
+  .btn-send:hover {
+    background: rgba(232,0,28,0.15) !important;
+  }
+
+  .wa-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25d366;
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .wa-link:hover {
+    background: #1db954;
+    transform: translateY(-2px);
+  }
+
+  /* Doldu (Full) state */
+  .doldu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8,10,14,0.97);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+  }
+
+  .doldu-overlay.show { display: flex; }
+
+  .doldu-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    animation: shake 0.6s ease;
+  }
+
+  .doldu-overlay h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 5px;
+    color: var(--red);
+    text-shadow: 0 0 30px rgba(232,0,28,0.6);
+    margin-bottom: 12px;
+  }
+
+  .doldu-overlay p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.6;
+  }
+
+  .doldu-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px;
+    color: var(--red);
+    margin-top: 16px;
+    letter-spacing: 2px;
+  }
+
+  /* Animations */
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(24px)}  to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn   { from{opacity:0} to{opacity:1} }
+  @keyframes bounceIn { 0%{transform:scale(0.4);opacity:0} 70%{transform:scale(1.15)} 100%{transform:scale(1);opacity:1} }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-10px)}
+    40%{transform:translateX(10px)}
+    60%{transform:translateX(-7px)}
+    80%{transform:translateX(7px)}
+  }
+
+  @media(max-width:480px){
+    .form-card { padding: 24px 18px; }
+    .radio-group { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Kontenjan DOLDU overlay - Bu overlay kontrol edilir -->
+<div class="doldu-overlay" id="dolduOverlay">
+  <div class="doldu-icon">🔒</div>
+  <h2>KONTENJAN DOLDU</h2>
+  <p>Üzgünüz, şu an için yayıncı kontenjanımız dolmuştur. Yeni başvurular açıldığında duyurulacaktır.</p>
+  <div class="doldu-num">📞 +90 531 574 78 18</div>
+</div>
+
+<!-- Başarılı başvuru overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">✅</div>
+  <h2>BAŞVURUN ALINDI</h2>
+  <p>Formunuz kaydedildi! Başvurunuzu tamamlamak için aşağıdaki adımları yapın.</p>
+  <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;margin-top:8px;">
+    <button class="btn-pdf" onclick="pdfIndir()">📄 Başvuru PDF'ini İndir</button>
+    <button class="btn-pdf btn-send" onclick="pdfGonder()">📤 Başvuruyu Gönder</button>
+    <a class="wa-link" id="waLink" href="#" target="_blank">📲 WhatsApp'tan Ulaş</a>
+  </div>
+  <p style="font-size:12px;color:#3a4655;margin-top:16px;max-width:300px;">"Başvuruyu Gönder" butonuna bastıktan sonra WhatsApp açılacak — sadece Gönder'e basmanız yeterli.</p>
+</div>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="kardo-logo">KARDO<span>AJANS</span></div>
+    <div class="logo-tag">YAYINCI BAŞVURU FORMU</div>
+    <h1>YAYINCI<span>BAŞVURU</span></h1>
+    <p class="subtitle">Profesyonel Yayın Ajansı &mdash; TR</p>
+  </div>
+
+  <!-- Slot banner -->
+  <div class="slot-banner">
+    <div class="slot-top">
+      <div class="slot-dot"></div>
+      <div class="slot-text">
+        Kalan Kontenjan: <strong id="slotCount">15</strong> / 15 &nbsp;|&nbsp; Başvurular Açık
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>BAŞVURU DURUMU</span>
+        <span id="progressLabel">0 / 15</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="form-card">
+    <form id="basvuruForm" novalidate>
+
+      <div class="field-group">
+        <label><span class="num">01</span>Ad Soyad</label>
+        <input type="text" name="adSoyad" placeholder="Adınız ve soyadınız" required>
+      </div>
+
+      <div class="field-group">
+        <label><span class="num">02</span>Yaş</label>
+        <input type="number" name="yas" placeholder="Yaşınız" min="13" max="60" required>
+      </div>
+
+      <div class="field-group">
+        <label><span class="num">03</span>Yayın Deneyimi</label>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" name="deneyim" id="evet" value="Evet" required>
+            <label for="evet">✔ Evet</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="deneyim" id="hayir" value="Hayır">
+            <label for="hayir">✘ Hayır</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label><span class="num">04</span>Yayın Platformu</label>
+        <select name="platform" required>
+          <option value="" disabled selected>Platform seçiniz...</option>
+          <option value="Twitch">Twitch</option>
+          <option value="Kick">Kick</option>
+          <option value="YouTube">YouTube</option>
+          <option value="TikTok Live">TikTok Live</option>
+          <option value="Instagram Live">Instagram Live</option>
+          <option value="Diğer">Diğer</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label><span class="num">05</span>Günlük Yayın Süresi</label>
+        <select name="sure" required>
+          <option value="" disabled selected>Yayın süresini seçiniz...</option>
+          <option value="1 saatten az">1 saatten az</option>
+          <option value="1-2 saat">1-2 saat</option>
+          <option value="3-4 saat">3-4 saat</option>
+          <option value="5-6 saat">5-6 saat</option>
+          <option value="6+ saat">6 saat ve üzeri</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label><span class="num">06</span>Kullandığınız Ekipman</label>
+        <input type="text" name="ekipman" placeholder="PC, Mikrofon, Kamera, Yakalama Kartı..." required>
+      </div>
+
+      <div class="field-group">
+        <label><span class="num">07</span>Hedefiniz Nedir?</label>
+        <textarea name="hedef" placeholder="Kısaca hedefinizi anlatın..." required></textarea>
+      </div>
+
+      <hr class="divider">
+
+      <button type="submit" class="btn-submit">▶ BAŞVURUYU GÖNDER</button>
+
+    </form>
+  </div>
+
+  <!-- WhatsApp info -->
+  <div class="wa-box">
+    <span class="wa-icon">📲</span>
+    <div>
+      Başvuru sonrası detaylı görüşme için
+      <a href="https://wa.me/905422035307" target="_blank" style="color:#4ade80;font-weight:700;text-decoration:none;">WhatsApp</a>'tan bize ulaşabilirsiniz
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  const MAX_KONTENJAN = 15;
+  const STORAGE_KEY   = 'kardo_basvuru_sayisi';
+  // WhatsApp numaraları
+  const WA_BASVURAN   = '905422035307'; // Başvuranın gideceği numara (görünmez)
+  const WA_AJANS      = '905315747818'; // Ajansın alacağı mesaj numarası
+
+  let kayitliBasvuru = {};
+
+  function getSayi() {
+    return parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+  }
+  function setSayi(n) {
+    localStorage.setItem(STORAGE_KEY, n);
+  }
+
+  function updateUI() {
+    const sayi  = getSayi();
+    const kalan = Math.max(0, MAX_KONTENJAN - sayi);
+    const pct   = Math.min(100, (sayi / MAX_KONTENJAN) * 100);
+
+    document.getElementById('slotCount').textContent    = kalan;
+    document.getElementById('progressLabel').textContent = sayi + ' / ' + MAX_KONTENJAN;
+    document.getElementById('progressFill').style.width  = pct + '%';
+
+    if (sayi >= MAX_KONTENJAN) {
+      document.getElementById('dolduOverlay').classList.add('show');
+    }
+  }
+
+  updateUI();
+
+  // Başvuruyu ajansa gönder (531 numarası - gizli)
+  function pdfGonder() {
+    const d = kayitliBasvuru;
+    const mesajAjans = encodeURIComponent(
+      '🎬 *KARDO AJANS - Yeni Basvuru*\n\n' +
+      '👤 Ad Soyad: ' + d.adSoyad + '\n' +
+      '🎂 Yas: ' + d.yas + '\n' +
+      '📡 Yayin Deneyimi: ' + d.deneyim + '\n' +
+      '🖥 Platform: ' + d.platform + '\n' +
+      '⏱ Gunluk Sure: ' + d.sure + '\n' +
+      '🎮 Ekipman: ' + d.ekipman + '\n' +
+      '🎯 Hedef: ' + d.hedef + '\n\n' +
+      '📅 Tarih: ' + new Date().toLocaleDateString('tr-TR')
+    );
+    // Sadece ajans numarasına gider — numara başvuranda görünmez
+    window.open('https://wa.me/905315747818?text=' + mesajAjans, '_blank');
+  }
+
+  // PDF oluştur ve indir
+  function pdfIndir() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const d   = kayitliBasvuru;
+
+    // Arka plan
+    doc.setFillColor(8, 10, 14);
+    doc.rect(0, 0, 210, 297, 'F');
+
+    // Kırmızı üst çizgi
+    doc.setFillColor(232, 0, 28);
+    doc.rect(0, 0, 210, 4, 'F');
+
+    // Başlık
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(28);
+    doc.setFont('helvetica', 'bold');
+    doc.text('KARDO AJANS', 105, 26, { align: 'center' });
+
+    doc.setFontSize(11);
+    doc.setTextColor(180, 180, 180);
+    doc.text('YAYINCI BASVURU FORMU', 105, 34, { align: 'center' });
+
+    // Alt çizgi başlık
+    doc.setDrawColor(232, 0, 28);
+    doc.setLineWidth(0.5);
+    doc.line(20, 38, 190, 38);
+
+    // Tarih
+    const tarih = new Date().toLocaleDateString('tr-TR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    doc.setFontSize(9);
+    doc.setTextColor(100, 120, 140);
+    doc.text('Basvuru Tarihi: ' + tarih, 190, 44, { align: 'right' });
+
+    // Bilgi satırları
+    const alanlar = [
+      ['01', 'AD SOYAD',         d.adSoyad],
+      ['02', 'YAS',              d.yas],
+      ['03', 'YAYIN DENEYIMI',   d.deneyim],
+      ['04', 'YAYIN PLATFORMU',  d.platform],
+      ['05', 'GUNLUK YAYIN SURESI', d.sure],
+      ['06', 'KULLANILAN EKIPMAN', d.ekipman],
+      ['07', 'HEDEF',            d.hedef],
+    ];
+
+    let y = 56;
+    alanlar.forEach(([num, baslik, deger]) => {
+      // Kutu arka plan
+      doc.setFillColor(19, 25, 35);
+      doc.roundedRect(20, y, 170, 18, 2, 2, 'F');
+
+      // Numara kutusu
+      doc.setFillColor(232, 0, 28, 0.3);
+      doc.setFillColor(60, 10, 15);
+      doc.roundedRect(22, y + 2, 12, 14, 1, 1, 'F');
+      doc.setTextColor(232, 0, 28);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      doc.text(num, 28, y + 10.5, { align: 'center' });
+
+      // Başlık
+      doc.setTextColor(100, 120, 140);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      doc.text(baslik, 38, y + 7);
+
+      // Değer
+      doc.setTextColor(220, 230, 245);
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'normal');
+      const degerStr = String(deger || '-');
+      // Uzun metinleri sar
+      const satirlar = doc.splitTextToSize(degerStr, 120);
+      if (satirlar.length > 1) {
+        // Daha büyük kutu
+        doc.setFillColor(19, 25, 35);
+        const ekYuk = (satirlar.length - 1) * 6;
+        doc.roundedRect(20, y, 170, 18 + ekYuk, 2, 2, 'F');
+        doc.setFillColor(60, 10, 15);
+        doc.roundedRect(22, y + 2, 12, 14, 1, 1, 'F');
+        doc.setTextColor(232, 0, 28);
+        doc.setFontSize(8);
+        doc.setFont('helvetica', 'bold');
+        doc.text(num, 28, y + 10.5, { align: 'center' });
+        doc.setTextColor(100, 120, 140);
+        doc.text(baslik, 38, y + 7);
+        doc.setTextColor(220, 230, 245);
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'normal');
+        doc.text(satirlar, 38, y + 13);
+        y += 18 + ekYuk + 4;
+      } else {
+        doc.text(degerStr, 38, y + 13);
+        y += 22;
+      }
+    });
+
+    // Alt kırmızı çizgi
+    doc.setDrawColor(232, 0, 28);
+    doc.line(20, y + 4, 190, y + 4);
+
+    // Footer
+    doc.setFontSize(9);
+    doc.setTextColor(60, 80, 100);
+    doc.text('KARDO AJANS - Profesyonel Yayin Ajansi', 105, y + 12, { align: 'center' });
+    doc.setFillColor(232, 0, 28);
+    doc.rect(0, 293, 210, 4, 'F');
+
+    doc.save('kardo-ajans-basvuru-' + (d.adSoyad || 'form').replace(/\s/g,'-') + '.pdf');
+  }
+
+  // Form submit
+  document.getElementById('basvuruForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form     = this;
+    const adSoyad  = form.adSoyad.value.trim();
+    const yas      = form.yas.value.trim();
+    const deneyim  = form.querySelector('input[name="deneyim"]:checked');
+    const platform = form.platform.value;
+    const sure     = form.sure.value;
+    const ekipman  = form.ekipman.value.trim();
+    const hedef    = form.hedef.value.trim();
+
+    if (!adSoyad || !yas || !deneyim || !platform || !sure || !ekipman || !hedef) {
+      alert('⚠️ Lütfen tüm alanları doldurunuz.');
+      return;
+    }
+
+    // Başvuruyu kaydet
+    kayitliBasvuru = {
+      adSoyad, yas,
+      deneyim: deneyim.value,
+      platform, sure, ekipman, hedef
+    };
+
+    // Sayacı artır
+    const yeniSayi = getSayi() + 1;
+    setSayi(yeniSayi);
+    updateUI();
+
+    // WhatsApp mesaj linki — başvuranın göreceği (542 numarası)
+    const mesaj = encodeURIComponent(
+      '🎬 *KARDO AJANS - Yeni Basvuru*\n\n' +
+      '👤 Ad Soyad: ' + adSoyad + '\n' +
+      '🎂 Yas: ' + yas + '\n' +
+      '📡 Yayin Deneyimi: ' + deneyim.value + '\n' +
+      '🖥 Platform: ' + platform + '\n' +
+      '⏱ Gunluk Sure: ' + sure + '\n' +
+      '🎮 Ekipman: ' + ekipman + '\n' +
+      '🎯 Hedef: ' + hedef + '\n\n' +
+      '📅 Tarih: ' + new Date().toLocaleDateString('tr-TR')
+    );
+
+    document.getElementById('waLink').href =
+      'https://wa.me/' + WA_BASVURAN + '?text=' + mesaj;
+
+    // Başarılı overlay göster
+    document.getElementById('successOverlay').classList.add('show');
+  });
+</script>
+</body>
+</html>
